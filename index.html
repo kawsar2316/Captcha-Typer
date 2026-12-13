@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Captcha Typer Pro - Type Captcha & Earn $10 | 10000 Coin = $10</title>
+<meta name="description" content="Captcha Type Kore Taka Income BD. 10000 Coin = $10 USD. Withdraw bKash, Payoneer, Bank, Crypto, PayPal, Free Fire Diamond.">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
+body{background:linear-gradient(180deg,#0F0529,#1E0B4B,#0F0529);color:#fff;padding:14px;min-height:100vh}
+.top{background:linear-gradient(90deg,#FF006E,#8338EC,#3A86FF);padding:14px 16px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 8px 25px rgba(255,0,110,.4)}
+.top h1{font-size:20px}.top span{background:#fff;color:#000;padding:5px 10px;border-radius:20px;font-size:12px;font-weight:bold}
+.balance{background:linear-gradient(135deg,#FFD60A,#FF9500);color:#000;padding:20px;border-radius:20px;text-align:center;margin-top:14px;box-shadow:0 10px 30px rgba(255,214,10,.4)}
+.balance p{font-size:13px;font-weight:bold;letter-spacing:1px}.balance h2{font-size:48px;line-height:1}.balance small{font-weight:bold}
+.progress{height:10px;background:#fff;border-radius:20px;margin-top:12px;overflow:hidden}.progress div{height:100%;background:linear-gradient(90deg,#00F5D4,#00BBF9);width:0%;transition:.3s}
+.withdraw-info{background:#fff;color:#000;padding:14px;border-radius:16px;margin-top:14px;display:flex;justify-content:space-between;text-align:center}.withdraw-info b{font-size:18px;color:#FF006E}
+.captcha-card{background:#fff;color:#111;padding:20px;border-radius:20px;margin-top:14px;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.captcha-text{font-size:42px;font-weight:900;letter-spacing:10px;background:linear-gradient(90deg,#FF006E,#8338EC,#3A86FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;user-select:none;padding:10px;border:3px dashed #8338EC;border-radius:12px;background-color:#F8F5FF}
+.captcha-card input{width:100%;padding:15px;margin-top:14px;font-size:20px;border:2px solid #ddd;border-radius:12px;text-align:center;text-transform:uppercase;font-weight:bold;letter-spacing:4px;outline:none}
+.captcha-card input:focus{border-color:#8338EC}
+.btn{width:100%;padding:15px;margin-top:12px;border:none;border-radius:12px;font-size:17px;font-weight:900;cursor:pointer}
+.btn-green{background:linear-gradient(90deg,#00F5D4,#00BBF9);color:#000}.btn-orange{background:linear-gradient(90deg,#FF9500,#FF006E);color:#fff}
+.refer{background:linear-gradient(135deg,#06D6A0,#118AB2);padding:16px;border-radius:20px;margin-top:14px}.refer h3{font-size:18px}.refer p{font-size:13px;margin-top:5px;opacity:.9}.refer input{width:100%;padding:12px;margin-top:10px;border-radius:10px;border:none;font-size:12px}.refer button{width:100%;padding:12px;margin-top:10px;background:#FFD60A;border:none;font-weight:900;border-radius:10px}
+.stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:14px}.stats div{background:rgba(255,255,255,.12);backdrop-filter:blur(10px);padding:12px;border-radius:14px;text-align:center;border:1px solid rgba(255,255,255,.2)}.stats h3{font-size:20px;color:#FFD60A}
+.withdraw{background:#fff;color:#111;padding:18px;border-radius:20px;margin-top:14px}.withdraw h3{color:#FF006E}.withdraw select,.withdraw input{width:100%;padding:13px;margin-top:10px;border:2px solid #eee;border-radius:10px;font-size:15px}.withdraw label{font-size:13px;font-weight:bold;margin-top:12px;display:block;color:#555}.price-box{background:#FFF3CD;padding:12px;border-radius:10px;margin-top:12px;font-size:14px;line-height:1.6}
+.footer{text-align:center;margin:18px 0;color:#aaa;font-size:12px;line-height:1.6}
+</style>
+</head>
+<body>
+<div class="top"><h1>⌨️ Captcha Typer PRO</h1><span id="userId">USER</span></div>
+<div class="balance"><p>💰 MY BALANCE</p><h2 id="coins">0</h2><small id="usdText">0.00 USD | 10000 Coin = $10</small><div class="progress"><div id="prog"></div></div><p style="margin-top:8px;font-size:12px" id="progText">0% - Withdraw er jonno 10000 Coin lagbe</p></div>
+<div class="withdraw-info"><div><small>PER CAPTCHA</small><br><b>+10 Coin</b></div><div><small>WITHDRAW</small><br><b>10000 Coin</b></div><div><small>REFER</small><br><b>200 Coin</b></div></div>
+<div class="captcha-card"><p style="color:#888;font-size:13px;font-weight:bold">TYPE CAPTCHA & EARN 10 COIN</p><div class="captcha-text" id="captchaText">A7K9P2</div><button class="btn btn-orange" onclick="genCaptcha()">🔄 Change Captcha</button><input id="captchaInput" placeholder="TYPE HERE" maxlength="6" autocomplete="off"><button class="btn btn-green" onclick="checkCaptcha()">✅ SUBMIT & GET +10 COIN</button><p id="msg" style="margin-top:10px;font-weight:bold"></p></div>
+<div class="refer"><h3>👥 REFER & EARN 200 COINS</h3><p>1 jon Bondhu Join korlei tumi paba 200 Coin Fixed! 50 jon = 10000 Coin = $10 Free!</p><input id="refLink" readonly><button onclick="copyRef()">📋 COPY REFER LINK</button><p id="copyMsg" style="font-size:13px;margin-top:6px"></p></div>
+<div class="stats"><div><p>Total</p><h3 id="totalSolved">0</h3></div><div><p>Referral</p><h3 id="refCount">0</h3></div><div><p>Ref Earn</p><h3 id="refCoin">0</h3></div></div>
+<div class="withdraw"><h3>💸 WITHDRAW - 10000 Coin = $10</h3><div class="price-box"><b>💎 Free Fire:</b> 10000 Coin = <b>1000 Diamond</b><br><b>💵 Cash:</b> 10000 Coin = <b>$10 USD</b> (bKash / Bank / Payoneer / PayPal / Crypto)</div><label>Payment Method Select Koro:</label><select id="method" onchange="changeMethod()"><option value="bKash">bKash - Number</option><option value="Bank">Bank Transfer - Account Number</option><option value="Payoneer">Payoneer - Email</option><option value="PayPal">PayPal - Email</option><option value="Crypto">Crypto (USDT) - Email / Wallet</option><option value="FreeFire">Free Fire Diamond - UID</option></select><label id="inputLabel">bKash Number:</label><input id="payInput" placeholder="01XXXXXXXXX"><label>Your Email (Contact er jonno):</label><input id="userEmail" placeholder="tomar@gmail.com"><button class="btn btn-green" onclick="withdraw()">🚀 WITHDRAW REQUEST SEND</button><p id="redeemMsg" style="margin-top:10px;font-weight:bold"></p><p style="font-size:12px;color:#888;margin-top:8px">Request sorasori Admin er mail e jabe: davidsue6xa7ct@gmail.com - Payment 24h er moddhe.</p></div>
+<div class="footer">Captcha Typer PRO © 2026<br>10000 Coin = $10 | 1000 Diamond | Trusted Earning BD</div>
+<script>
+// ===== SUPABASE CONNECT =====
+const SUPABASE_URL = "https://nushwwikrtzbtxoemfcl.supabase.co";
+const SUPABASE_KEY = "sb_publishable_O9qAvC_rIofaa97CH9uJEw_ZJtw5jdc";
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let coins=parseInt(localStorage.getItem('ctp_coins')||'0');
+let total=parseInt(localStorage.getItem('ctp_total')||'0');
+let refCount=parseInt(localStorage.getItem('ctp_refCount')||'0');
+let refCoin=parseInt(localStorage.getItem('ctp_refCoin')||'0');
+let currentCaptcha="", lastTime=0;
+let uid=localStorage.getItem('ctp_uid');
+if(!uid){uid="USER"+Math.floor(Math.random()*900000+100000);localStorage.setItem('ctp_uid',uid);}
+
+async function saveUser(){
+  await supabase.from('users').upsert([{user_id:uid, coins:coins, total_solved:total, ref_count:refCount, ref_coin:refCoin}],{onConflict:'user_id'});
+}
+let params=new URLSearchParams(location.search);
+let ref=params.get('ref');
+if(ref && ref!==uid && !localStorage.getItem('ctp_joined')){
+  localStorage.setItem('ctp_joined',ref);
+  await supabase.from('referrals').insert([{referrer_id:ref, referred_id:uid, coins_earned:200, status:'done'}]);
+  alert("🎉 Welcome! Tomar Referrer 200 Coin Pabe! Refer: "+ref);
+}
+function genCaptcha(){let c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";currentCaptcha="";for(let i=0;i<6;i++)currentCaptcha+=c[Math.floor(Math.random()*c.length)];document.getElementById('captchaText').innerText=currentCaptcha;document.getElementById('captchaInput').value="";document.getElementById('msg').innerText="";}
+function updateUI(){
+  document.getElementById('coins').innerText=coins.toLocaleString();
+  document.getElementById('usdText').innerText=(coins/1000).toFixed(2)+" USD | 10000 Coin = $10";
+  let pct=Math.min(100,Math.round((coins/10000)*100));
+  document.getElementById('prog').style.width=pct+"%";
+  document.getElementById('progText').innerText=pct+"% - Withdraw er jonno 10000 Coin lagbe";
+  document.getElementById('totalSolved').innerText=total;
+  document.getElementById('refCount').innerText=refCount;
+  document.getElementById('refCoin').innerText=refCoin;
+  document.getElementById('userId').innerText=uid;
+  document.getElementById('refLink').value=location.origin+location.pathname+"?ref="+uid;
+  localStorage.setItem('ctp_coins',coins);localStorage.setItem('ctp_total',total);localStorage.setItem('ctp_refCount',refCount);localStorage.setItem('ctp_refCoin',refCoin);
+}
+async function checkCaptcha(){
+  let now=Date.now();
+  if(now-lastTime<800){document.getElementById('msg').innerText="⚠️ Too Fast! 1 Sec Wait Koro";document.getElementById('msg').style.color="red";return;}
+  let inp=document.getElementById('captchaInput').value.trim().toUpperCase();
+  if(inp.length!=6){document.getElementById('msg').innerText="❌ 6 Character Likho";document.getElementById('msg').style.color="red";return;}
+  lastTime=now;
+  if(inp===currentCaptcha){ coins+=10; total++; document.getElementById('msg').innerText="✅ Correct! +10 Coin"; document.getElementById('msg').style.color="green"; genCaptcha(); await saveUser(); }
+  else {document.getElementById('msg').innerText="❌ Wrong! Abar Try Koro";document.getElementById('msg').style.color="red";genCaptcha();}
+  updateUI();
+}
+function changeMethod(){
+  let m=document.getElementById('method').value; let lbl=document.getElementById('inputLabel'); let inp=document.getElementById('payInput');
+  if(m=="bKash"){lbl.innerText="bKash Number:";inp.placeholder="01XXXXXXXXX";}
+  if(m=="Bank"){lbl.innerText="Bank Account Number:";inp.placeholder="Account Number + Bank Name";}
+  if(m=="Payoneer"){lbl.innerText="Payoneer Email:";inp.placeholder="payoneer@gmail.com";}
+  if(m=="PayPal"){lbl.innerText="PayPal Email:";inp.placeholder="paypal@gmail.com";}
+  if(m=="Crypto"){lbl.innerText="Crypto Wallet / Email:";inp.placeholder="USDT Wallet Address / Email";}
+  if(m=="FreeFire"){lbl.innerText="Free Fire UID:";inp.placeholder="FF UID - Jemon 123456789";}
+}
+function copyRef(){let l=document.getElementById('refLink');l.select();navigator.clipboard.writeText(l.value);document.getElementById('copyMsg').innerText="✅ Link Copied! Bondhu ke deo, 200 Coin paba!";}
+async function withdraw(){
+  if(coins<10000){document.getElementById('redeemMsg').innerText="❌ Need 10000 Coin! Tomar ase "+coins;document.getElementById('redeemMsg').style.color="red";return;}
+  let method=document.getElementById('method').value;
+  let payVal=document.getElementById('payInput').value.trim();
+  let email=document.getElementById('userEmail').value.trim();
+  if(payVal.length<5){document.getElementById('redeemMsg').innerText="❌ "+method+" er info deo";return;}
+  if(email.length<5||!email.includes("@")){document.getElementById('redeemMsg').innerText="❌ Valid Email Deo";return;}
+  let reward = method=="FreeFire" ? "1000 Diamond" : "10 USD";
+  const {error} = await supabase.from('withdraws').insert([{user_id:uid, email:email, method:method, pay_info:payVal, amount_coins:10000, reward:reward, status:'pending'}]);
+  if(error){document.getElementById('redeemMsg').innerText="❌ Supabase Error: "+error.message;document.getElementById('redeemMsg').style.color="red";return;}
+  coins-=10000; updateUI(); await saveUser();
+  document.getElementById('redeemMsg').innerText="✅ Request Sent! "+method+" - "+reward+" - 24h e paba"; document.getElementById('redeemMsg').style.color="green";
+  let subject="WITHDRAW REQUEST - "+uid+" - "+method+" - "+reward;
+  let body="User ID: "+uid+"%0D%0A"+"Method: "+method+"%0D%0A"+"Payment Info: "+payVal+"%0D%0A"+"Email: "+email+"%0D%0A"+"Amount: 10000 Coin = "+reward+"%0D%0A"+"Total Solved: "+total;
+  window.location.href="mailto:davidsue6xa7ct@gmail.com?subject="+encodeURIComponent(subject)+"&body="+body;
+}
+genCaptcha(); updateUI(); changeMethod();
+document.getElementById('captchaInput').addEventListener('keypress',e=>{if(e.key==='Enter')checkCaptcha();});
+</script>
+</body>
+  </html>
