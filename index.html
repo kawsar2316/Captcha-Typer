@@ -17,7 +17,8 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"WebApplication","name":"Captcha Typer Pro","applicationCategory":"BusinessApplication","operatingSystem":"All","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.8","ratingCount":"1250"}}
 </script>
-<!-- MONETAG VERIFICATION CODE - Paste Here -->
+<!-- MONETAG VERIFICATION CODE -->
+<meta name="monetag" content="23176728757af6abd6364066284eb1f0">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial}
@@ -53,26 +54,21 @@ body{background:linear-gradient(180deg,#0F0529,#1E0B4B,#0F0529);color:#fff;paddi
 <script>
 var supabase = null;
 try{ if(window.supabase){ supabase = window.supabase.createClient("https://nushwwikrtzbtxoemfcl.supabase.co","sb_publishable_O9qAvC_rIofaa97CH9uJEw_ZJtw5jdc"); } }catch(e){ supabase = null; }
-
 var WITHDRAW_NEED = 100000;
 var DAILY_LIMIT = 1000;
 var REFER_REWARD = 1000;
-
 var coins = parseInt(localStorage.getItem('ctp_coins')||'0');
 var total = parseInt(localStorage.getItem('ctp_total')||'0');
 var refCount = parseInt(localStorage.getItem('ctp_refCount')||'0');
 var refCoin = parseInt(localStorage.getItem('ctp_refCoin')||'0');
 var currentCaptcha = "A7K9P2";
 var lastTime = 0;
-
 var todayKey = new Date().toISOString().slice(0,10);
 var savedDate = localStorage.getItem('ctp_date');
 var todayCount = parseInt(localStorage.getItem('ctp_today')||'0');
 if(savedDate !== todayKey){ todayCount = 0; localStorage.setItem('ctp_date', todayKey); localStorage.setItem('ctp_today', '0'); }
-
 var uid = localStorage.getItem('ctp_uid');
 if(!uid){ uid = "USER"+Math.floor(Math.random()*900000+100000); localStorage.setItem('ctp_uid',uid); }
-
 function genCaptcha(){
   var chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   currentCaptcha = "";
@@ -81,7 +77,6 @@ function genCaptcha(){
   document.getElementById('captchaInput').value = "";
   document.getElementById('msg').innerText = "";
 }
-
 function updateUI(){
   document.getElementById('coins').innerText = coins.toLocaleString();
   document.getElementById('usdText').innerText = (coins/10000).toFixed(2)+" USD | 100000 Coin = $10";
@@ -109,12 +104,10 @@ function updateUI(){
   localStorage.setItem('ctp_refCoin', refCoin);
   localStorage.setItem('ctp_today', todayCount);
 }
-
 function saveUser(){
   if(!supabase) return;
   supabase.from('users').upsert([{user_id:uid, coins:coins, total_solved:total, ref_count:refCount, ref_coin:refCoin}],{onConflict:'user_id'}).then(function(){});
 }
-
 function checkCaptcha(){
   if(todayCount >= DAILY_LIMIT){ document.getElementById('msg').innerText = "🚫 Daily Limit 1000 Done! Tomorrow Try Again"; document.getElementById('msg').style.color="red"; return; }
   var now = Date.now();
@@ -134,7 +127,6 @@ function checkCaptcha(){
   }
   updateUI();
 }
-
 function changeMethod(){
   var m = document.getElementById('method').value;
   var lbl = document.getElementById('inputLabel');
@@ -146,13 +138,11 @@ function changeMethod(){
   if(m=="Crypto"){ lbl.innerText="Crypto Wallet / Email:"; inp.placeholder="USDT Wallet Address / Email"; }
   if(m=="FreeFire"){ lbl.innerText="Free Fire UID:"; inp.placeholder="FF UID - Example 123456789"; }
 }
-
 function copyRef(){
   var l = document.getElementById('refLink'); l.select();
   navigator.clipboard.writeText(l.value);
   document.getElementById('copyMsg').innerText="✅ Link Copied! Share with friends, get 1000 Coin!";
 }
-
 function withdraw(){
   if(coins < WITHDRAW_NEED){ document.getElementById('redeemMsg').innerText="❌ Need 100000 Coin! You have "+coins; document.getElementById('redeemMsg').style.color="red"; return; }
   var method = document.getElementById('method').value;
@@ -168,7 +158,6 @@ function withdraw(){
     });
   } else { doWithdrawDone(method, reward, payVal, email); }
 }
-
 function doWithdrawDone(method, reward, payVal, email){
   coins -= WITHDRAW_NEED; updateUI(); saveUser();
   document.getElementById('redeemMsg').innerText="✅ Request Sent! "+method+" - "+reward+" - You will get in 24h";
@@ -177,8 +166,6 @@ function doWithdrawDone(method, reward, payVal, email){
   var body="User ID: "+uid+"%0D%0A"+"Method: "+method+"%0D%0A"+"Payment Info: "+payVal+"%0D%0A"+"Email: "+email+"%0D%0A"+"Amount: 100000 Coin = "+reward+"%0D%0A"+"Total Solved: "+total;
   window.location.href="mailto:davidsue6xa7ct@gmail.com?subject="+encodeURIComponent(subject)+"&body="+body;
 }
-
-// Referral - New User Join
 function handleReferral(){
   try{
     var params = new URLSearchParams(location.search);
@@ -190,8 +177,6 @@ function handleReferral(){
     }
   }catch(e){}
 }
-
-// Referral Earning Check - Referrer er coin ekhane add hobe
 async function checkReferralEarnings(){
   if(!supabase) return;
   try{
@@ -207,7 +192,6 @@ async function checkReferralEarnings(){
     }
   }catch(e){}
 }
-
 genCaptcha();
 updateUI();
 changeMethod();
@@ -217,4 +201,4 @@ setInterval(checkReferralEarnings, 10000);
 document.getElementById('captchaInput').addEventListener('keypress', function(e){ if(e.key==='Enter') checkCaptcha(); });
 </script>
 </body>
-</html>
+  </html>
